@@ -1,0 +1,37 @@
+# Analisis rea.tools-style: postq.dev/tools → PQCku.id (30 Des 2026)
+
+Catatan: REA v64 terpasang files-only (SKILL.md); installer/MCP rea-agents TIDAK dijalankan tanpa izin eksplisit.
+Analisis dilakukan dari perilaku publik yang teramati (observed), bukan menyalin kode/aset.
+
+## Teramati di postq.dev/tools
+6 tools gratis tanpa akun: (1) Post-Quantum Domain Scanner — handshake TLS nyata + laporan shareable;
+(2) Certificate Quantum Risk Checker — leaf cert: kunci publik, tanda tangan, issuer, expiry;
+(3) JWT Quantum Risk Checker — header-only, di browser, disclaimer HMAC vs Shor;
+(4) RSA/ECDSA Risk Reference — tabel algoritma → migrasi ML-KEM/ML-DSA/SLH-DSA;
+(5) PQC Readiness Score Explained — 0–100, 4 indikator, label PQ/hybrid/low/medium/high/critical;
+(6) Cryptographic Inventory Template — CSV 15 kolom.
+Funnel: tools gratis → inventaris otomatis cloud/K8s/CI-CD (produk berbayar).
+
+## Celah / peluang diferensiasi PQCku.id
+- Bahasa Indonesia penuh (pasar lokal belum dilayani tools PQC berbahasa ID).
+- Scanner + sertifikat digabung skor transparan dengan komponen & bobot terbuka.
+- Kalkulator simulasi skor untuk perencanaan (bukan hanya penjelasan).
+- Inventaris interaktif: tambah aset di halaman + ekspor CSV (bukan hanya unduh template).
+- Peringatan etika pindai (domain sendiri/berizin) dan HNDL eksplisit.
+- Belum ada: laporan shareable tersimpan, pemindaian massal, integrasi cloud/K8s — kandidat fase 2.
+
+## Keputusan bangun
+Kode/teks/desain orisinal, emerald/gold premium, satu halaman + serverless TLS scanner SSRF-guarded.
+
+## Domain pqcku.id (PANDI, 30 Des 2026 03:35 WIB)
+Hasil resmi pandi.id/search-domain: "pqcku.id — Tersedia". Tidak dibeli/checkout.
+Harga registrar tidak tampil di PANDI tanpa login; acuan cek 29 Des: DomaiNesia .id Rp219rb thn pertama / Rp249rb perpanjangan (di luar PPN 11%), indikatif untuk ekstensi .id.
+UX postq terkonfirmasi visual: grid 3x2 kartu gelap di latar terang, judul kartu kontras rendah — PQCku.id memakai kontras tinggi emerald/gold.
+
+## Perkaya rea: 5 tools tambahan (30 Des 2026)
+- quantumsecuritydefence blockchain scanner: kuesioner 8 soal/6 dimensi berbobot (chain 20, governance 15, sensitivitas 20, HNDL 15, kompleksitas 20, key mgmt 10), browser-only, acuan CNSA 2.0. → Tool 09 Paparan Blockchain (rumusan & opsi orisinal).
+- greenhatsec readiness assessment: bukan scanner; skor kesiapan + paparan HNDL + celah prioritas + rencana 30/60/90, ekspor CSV/PDF, jawaban di browser. → Tool 07 Asesmen Organisasi + ekspor CSV.
+- certkit PQC TLS checker: multi-handshake per grup ML-KEM (X25519MLKEM768/SecP256r1MLKEM768/SecP384r1MLKEM1024/ML-KEM-768), handshake mirip Chrome, paparan TLS1.2, forward secrecy RSA statis, legacy TLS, sertifikat, AES-256; limit 10/jam; panduan config OpenSSL/nginx/Apache/HAProxy/Go/Caddy/CDN; batasan CBOM/SSH/IPsec/code-signing. → panduan hybrid + batasan scanner eksplisit di PQCku.id; multi-handshake = fase 2.
+- btq readiness scanner: HTTPS 443 + SSH 22, s.d. 12 nama publik, pasif, hasil tidak disimpan, grade, key exchange 60/100 poin, mandate map deadline 2026-2035, planner Mosca 2 soal (umur rahasia vs waktu upgrade, acuan NIST IR 8547). → Tool 08 Kalkulator HNDL/Mosca; SSH/multi-domain/mandate map = fase 2.
+- digicert pqc-checker: scan domain dukungan ML-KEM key exchange, edukasi HNDL, funnel ke produk sertifikat. → pembeda PQCku.id: skor transparan + asesmen + inventaris, bukan funnel CA.
+Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada data sensitif disubmit.

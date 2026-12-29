@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PQCku.id — Cek Kesiapan Post-Quantum Kriptografi</title>
+<meta name="description" content="Tools gratis Bahasa Indonesia untuk memeriksa risiko post-quantum: scanner domain TLS, sertifikat, JWT, referensi algoritma, skor kesiapan, dan template inventaris kriptografi.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="PQCku.id — Cek Kesiapan Post-Quantum">
+<meta property="og:description" content="Scanner TLS, sertifikat, JWT, referensi algoritma, skor kesiapan, dan inventaris kriptografi. Gratis, tanpa akun.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#04120d;--bg2:#07231a;--card:#0a2e22;--card2:#0d3a2b;--line:#1c5c46;--gold:#d4af37;--gold2:#f0d98c;--txt:#eef7f1;--mut:#a9c8b8;--bad:#ff8a7a;--warn:#ffd166;--ok:#5eead4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#14532d66,transparent),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt)}
+a{color:var(--gold2)}header{position:sticky;top:0;backdrop-filter:blur(10px);background:#04120dcc;border-bottom:1px solid var(--line);z-index:10}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--txt);text-decoration:none}.logo b{color:var(--gold)}
+.mark{width:38px;height:38px;border:2px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-weight:900;background:#0a2e22}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}.nav nav a{color:var(--mut);text-decoration:none;font-size:14px}.nav nav a:hover{color:var(--gold2)}
+main{max-width:1120px;margin:auto;padding:28px 20px 70px}
+.hero{padding:44px 0 26px}.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;margin:12px 0}h1 span{color:var(--gold)}
+.lead{color:var(--mut);font-size:18px;max-width:760px;line-height:1.6}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.stat{border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:12px 16px}.stat b{color:var(--gold2);font-size:20px;display:block}.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:26px 0}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2,.card h3{margin:6px 0 8px}.card p{color:var(--mut);line-height:1.55}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+section{margin-top:44px}section>h2{font-size:30px;margin-bottom:6px}.sub{color:var(--mut);line-height:1.6;max-width:820px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:700}
+input,textarea,select{width:100%;background:#04120d;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:13px 14px;font-size:15px}
+textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:13px}
+button,.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#b8912a);color:#1a1405;border:0;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:14px}
+button.ghost,.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.result{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:16px;background:#00000033;line-height:1.6;word-break:break-word}
+.result:empty{display:none}.score{font-size:52px;font-weight:900;color:var(--gold)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--line)}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}th{color:var(--gold2)}
+.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:28px 20px;text-align:center;line-height:1.7}
+small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
+@media(max-width:640px){.nav nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#"><span class="mark">Q</span>PQC<b>ku</b>.id</a>
+<nav><a href="#scanner">Scanner Domain</a><a href="#sertifikat">Sertifikat</a><a href="#jwt">JWT</a><a href="#referensi">Referensi</a><a href="#skor">Skor Kesiapan</a><a href="#inventaris">Inventaris</a><a href="#asesmen">Asesmen</a><a href="#mosca">Kalkulator HNDL</a><a href="#blockchain">Blockchain</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="eyebrow">Post-Quantum Cryptography · Indonesia</div>
+<h1>Seberapa siap sistemmu menghadapi <span>era kuantum?</span></h1>
+<p class="lead">PQCku.id membantu memeriksa risiko kriptografi post-quantum pada domain, sertifikat TLS, dan token JWT — lalu memberi langkah migrasi yang masuk akal. Gratis, tanpa akun, berbahasa Indonesia.</p>
+<div class="stats">
+<div class="stat"><b>9</b><span>tools gratis</span></div>
+<div class="stat"><b>FIPS 203–205</b><span>ML-KEM · ML-DSA · SLH-DSA</span></div>
+<div class="stat"><b>0 akun</b><span>langsung pakai</span></div>
+<div class="stat"><b>Lokal</b><span>JWT tidak meninggalkan browser</span></div>
+</div>
+</div>
+
+<div class="grid" id="tools">
+<article class="card"><div class="tag">Tool 01</div><h3>Scanner Domain PQC</h3><p>Handshake TLS nyata ke domain publik: versi TLS, cipher, sertifikat, dan skor kesiapan.</p><a class="btn ghost" href="#scanner">Buka scanner</a></article>
+<article class="card"><div class="tag">Tool 02</div><h3>Cek Sertifikat</h3><p>Periksa kunci publik, algoritma tanda tangan, penerbit, dan masa berlaku sertifikat leaf.</p><a class="btn ghost" href="#sertifikat">Cek sertifikat</a></article>
+<article class="card"><div class="tag">Tool 03</div><h3>Cek Risiko JWT</h3><p>Tempel JWT, kami baca header-nya saja di browser untuk menilai algoritma tanda tangannya.</p><a class="btn ghost" href="#jwt">Cek JWT</a></article>
+<article class="card"><div class="tag">Tool 04</div><h3>Referensi Algoritma</h3><p>Risiko kuantum RSA, ECDSA, X25519, Ed25519, AES, SHA, dan target migrasinya.</p><a class="btn ghost" href="#referensi">Lihat referensi</a></article>
+<article class="card"><div class="tag">Tool 05</div><h3>Skor Kesiapan 0–100</h3><p>Cara skor dihitung, arti labelnya, dan kalkulator simulasi untuk perencanaan migrasi.</p><a class="btn ghost" href="#skor">Pahami skor</a></article>
+<article class="card"><div class="tag">Tool 06</div><h3>Template Inventaris</h3><p>Unduh CSV inventaris kriptografi dan susun daftar asetmu langsung di halaman ini.</p><a class="btn ghost" href="#inventaris">Buat inventaris</a></article>
+<article class="card"><div class="tag">Tool 07</div><h3>Asesmen Kesiapan Organisasi</h3><p>Kuesioner umur data, inventaris, crypto-agility, vendor, dan kepemilikan — hasil skor, celah prioritas, rencana 30/60/90 hari.</p><a class="btn ghost" href="#asesmen">Mulai asesmen</a></article>
+<article class="card"><div class="tag">Tool 08</div><h3>Kalkulator HNDL (Mosca)</h3><p>Bandingkan umur kerahasiaan data + waktu migrasi melawan horizon kuantum untuk menilai urgensi.</p><a class="btn ghost" href="#mosca">Hitung urgensi</a></article>
+<article class="card"><div class="tag">Tool 09</div><h3>Paparan Kuantum Blockchain</h3><p>Skor paparan deployment blockchain dari skema tanda tangan, tata kelola, sensitivitas data, HNDL, kompleksitas migrasi, dan manajemen kunci.</p><a class="btn ghost" href="#blockchain">Nilai paparan</a></article>
+</div>
+
+<section id="scanner">
+<h2>Scanner Domain PQC</h2>
+<p class="sub">Masukkan domain publik yang kamu kelola. Server melakukan handshake TLS sungguhan (port 443) dan menilai protokol, sertifikat, serta pertukaran kunci yang teramati. Gunakan hanya untuk domain milikmu atau yang berizin kamu periksa.</p>
+<div class="card">
+<label for="scanDomain">Domain publik</label>
+<input id="scanDomain" placeholder="contoh: example.com" autocomplete="off">
+<button id="scanBtn">Pindai sekarang</button>
+<div class="result" id="scanResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="sertifikat">
+<h2>Cek Sertifikat</h2>
+<p class="sub">Fokus pada sertifikat leaf: algoritma kunci publik, tanda tangan penerbit, masa berlaku, dan paparan risiko kuantumnya.</p>
+<div class="card">
+<label for="certDomain">Domain publik</label>
+<input id="certDomain" placeholder="contoh: example.com" autocomplete="off">
+<button id="certBtn">Periksa sertifikat</button>
+<div class="result" id="certResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="jwt">
+<h2>Cek Risiko JWT</h2>
+<p class="sub">Hanya header yang didekode, sepenuhnya di browser kamu. Tidak ada secret/private key yang dibutuhkan dan token tidak dikirim ke mana pun. Tetap hindari menempel token produksi yang masih aktif di situs mana pun.</p>
+<div class="card">
+<label for="jwtInput">JWT</label>
+<textarea id="jwtInput" placeholder="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.…"></textarea>
+<button id="jwtBtn">Analisis header</button>
+<button class="ghost" id="jwtSample">Pakai contoh RS256</button>
+<div class="result" id="jwtResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="referensi">
+<h2>Referensi Risiko Algoritma</h2>
+<p class="sub">Kriptografi kunci publik klasik adalah yang rentan terhadap algoritma Shor. Algoritma simetris dan hash berada di kategori risiko berbeda, umumnya cukup dengan panjang kunci yang memadai.</p>
+<div class="card">
+<label for="algoSearch">Cari algoritma</label>
+<input id="algoSearch" placeholder="RSA, ML-KEM, HS256…">
+<div class="tablewrap"><table><thead><tr><th>Algoritma</th><th>Jenis</th><th>Risiko</th><th>Catatan</th><th>Migrasi ke</th></tr></thead><tbody id="algoBody"></tbody></table></div>
+</div>
+</section>
+
+<section id="skor">
+<h2>Skor Kesiapan PQC 0–100</h2>
+<p class="sub">Skor adalah indikator kesiapan migrasi, bukan jaminan keamanan. Empat komponen dinilai: protokol TLS, kunci publik sertifikat, tanda tangan sertifikat, dan pertukaran kunci. Label hybrid/PQ hanya diberikan bila ada bukti yang teramati.</p>
+<div class="card">
+<label>Protokol TLS <span id="vTls"></span></label><input type="range" id="rTls" min="0" max="100" value="80">
+<label>Kunci publik sertifikat <span id="vKey"></span></label><input type="range" id="rKey" min="0" max="100" value="30">
+<label>Tanda tangan sertifikat <span id="vSig"></span></label><input type="range" id="rSig" min="0" max="100" value="30">
+<label>Pertukaran kunci <span id="vKex"></span></label><input type="range" id="rKex" min="0" max="100" value="40">
+<div class="result" id="scoreResult"></div>
+<p><small>Bobot simulasi PQCku.id: TLS 20%, kunci 30%, tanda tangan 20%, pertukaran kunci 30%. Label: 90–100 sangat siap · 75–89 risiko rendah · 55–74 risiko menengah · 35–54 risiko tinggi · 0–34 kritis.</small></p>
+</div>
+</section>
+
+<section id="inventaris">
+<h2>Template Inventaris Kriptografi</h2>
+<p class="sub">Langkah pertama migrasi PQC adalah tahu di mana kriptografi dipakai. Unduh template CSV, atau tambahkan aset di bawah lalu ekspor.</p>
+<div class="card">
+<button id="csvBtn">Unduh template CSV</button>
+<label for="invAsset">Nama aset / domain</label><input id="invAsset" placeholder="api.contoh.id">
+<label for="invAlgo">Algoritma</label>
+<select id="invAlgo"><option>RSA-2048</option><option>RSA-4096</option><option>ECDSA P-256</option><option>X25519</option><option>Ed25519</option><option>RS256</option><option>ES256</option><option>ML-KEM</option><option>ML-DSA</option><option>SLH-DSA</option></select>
+<label for="invCrit">Kritikalitas</label>
+<select id="invCrit"><option>tinggi</option><option>menengah</option><option>rendah</option></select>
+<button id="invAdd">Tambah aset</button>
+<button class="ghost" id="invExport">Ekspor inventaris saya (CSV)</button>
+<div class="result" id="invResult"></div>
+</div>
+</section>
+
+<section id="asesmen">
+<h2>Asesmen Kesiapan Organisasi</h2>
+<p class="sub">Browser tidak bisa memindai seluruh kriptografi organisasimu — kuesioner ini memetakan kesiapan perencanaan: umur data, inventaris, crypto-agility, vendor, dan kepemilikan. Jawaban tetap di browser.</p>
+<div class="card">
+<label>Berapa lama data sensitif harus tetap rahasia?</label>
+<select id="aShelf"><option value="90">Di bawah 3 tahun</option><option value="65">3–7 tahun</option><option value="40">7–15 tahun</option><option value="15">Lebih dari 15 tahun</option></select>
+<label>Seberapa lengkap inventaris kriptografimu?</label>
+<select id="aInv"><option value="10">Belum ada</option><option value="40">Sebagian (sertifikat saja)</option><option value="70">Mayoritas aset terpetakan</option><option value="95">Lengkap + CBOM dan pemilik tiap aset</option></select>
+<label>Seberapa mudah mengganti algoritma (crypto-agility)?</label>
+<select id="aAgile"><option value="15">Hard-coded di banyak sistem</option><option value="45">Bisa, tapi proyek besar</option><option value="75">Konfigurasi terpusat</option><option value="95">Agile by design, teruji</option></select>
+<label>Kesiapan vendor/procurement soal PQC?</label>
+<select id="aVendor"><option value="15">Belum pernah ditanya</option><option value="45">Sedang diminta roadmap</option><option value="75">Roadmap tertulis dari vendor kunci</option><option value="95">Klausul PQC di kontrak + bukti</option></select>
+<label>Kepemilikan &amp; roadmap internal?</label>
+<select id="aOwner"><option value="10">Belum ada pemilik</option><option value="40">Ada penanggung jawab informal</option><option value="70">Pemilik + roadmap bertahap</option><option value="95">Roadmap, anggaran, dan tenggat disetujui pimpinan</option></select>
+<button id="aBtn">Hitung asesmen</button>
+<button class="ghost" id="aCsv">Ekspor rencana (CSV)</button>
+<div class="result" id="aResult"></div>
+</div>
+</section>
+
+<section id="mosca">
+<h2>Kalkulator HNDL — Teorema Mosca</h2>
+<p class="sub">Jika <b>umur kerahasiaan data (X)</b> + <b>waktu migrasi (Y)</b> melebihi <b>waktu sampai komputer kuantum kriptografis (Z)</b>, data yang dipanen hari ini berisiko terbuka sebelum masa rahasianya habis. Z tidak pasti — coba beberapa skenario.</p>
+<div class="card">
+<label>X — data harus rahasia berapa tahun lagi? <span id="vX"></span></label><input type="range" id="mX" min="1" max="30" value="10">
+<label>Y — migrasi penuh butuh berapa tahun? <span id="vY"></span></label><input type="range" id="mY" min="1" max="15" value="3">
+<label>Z — skenario CRQC tiba dalam berapa tahun? <span id="vZ"></span></label><input type="range" id="mZ" min="3" max="30" value="10">
+<div class="result" id="mResult"></div>
+</div>
+</section>
+
+<section id="blockchain">
+<h2>Paparan Kuantum Blockchain</h2>
+<p class="sub">Nilai deployment blockchain-mu pada enam dimensi. Skor paparan 0–100: makin tinggi makin besar paparan. Kuesioner di browser, tanpa akun.</p>
+<div class="card">
+<label>Skema tanda tangan rantai</label>
+<select id="bChain"><option value="95">ECDSA secp256k1/P-256 atau RSA</option><option value="70">Ed25519</option><option value="35">Hybrid klasik + PQC</option><option value="10">PQC (ML-DSA/SLH-DSA)</option></select>
+<label>Struktur jaringan &amp; tata kelola</label>
+<select id="bNet"><option value="90">Publik, validator anonim, upgrade sulit</option><option value="60">Publik dengan tata kelola aktif</option><option value="35">Permissioned, peserta dikenal</option><option value="15">Permissioned kecil, upgrade terjadwal</option></select>
+<label>Sensitivitas data on-chain</label>
+<select id="bData"><option value="95">Data sensitif permanen on-chain</option><option value="65">Data bisnis/identitas terhash</option><option value="35">Mayoritas data publik</option><option value="15">Hanya komitmen/hash non-sensitif</option></select>
+<label>Paparan harvest-now-decrypt-later</label>
+<select id="bHndl"><option value="90">Transaksi historis bernilai jangka panjang</option><option value="60">Sebagian bernilai jangka panjang</option><option value="30">Nilai cepat kedaluwarsa</option></select>
+<label>Kompleksitas migrasi</label>
+<select id="bMig"><option value="90">Redeploy kontrak + HSM/hardware wallet + interoperabilitas</option><option value="60">Upgrade protokol terkoordinasi</option><option value="30">Upgrade terencana peserta terbatas</option></select>
+<label>Manajemen kunci</label>
+<select id="bKey"><option value="85">Seed/HD wallet tanpa rotasi</option><option value="55">HSM/KMS, rotasi sebagian</option><option value="25">HSM/KMS, rotasi &amp; audit rutin</option></select>
+<button id="bBtn">Hitung paparan</button>
+<div class="result" id="bResult"></div>
+<p><small>Bobot PQCku.id: tanda tangan 20% · tata kelola 15% · sensitivitas 20% · HNDL 15% · kompleksitas 20% · manajemen kunci 10%.</small></p>
+</div>
+</section>
+
+<section>
+<h2>Panduan cepat: aktifkan hybrid ML-KEM</h2>
+<p class="sub">Perlindungan HNDL dimulai dari pertukaran kunci hybrid <code>X25519MLKEM768</code> — sertifikat klasik yang ada tetap bisa dipakai. Contoh konfigurasi umum (verifikasi terhadap dokumentasi versi servermu):</p>
+<div class="card"><p>nginx: <code>ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;</code><br>
+Apache: <code>SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:P-256</code><br>
+HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
+<p><small>OpenSSL 3.5+, Go 1.24+, dan Caddy 2.10+ mengaktifkan X25519MLKEM768 secara bawaan; konfigurasi lama bisa menimpanya. Di belakang CDN, periksa juga koneksi CDN ke origin. Scanner PQCku.id melakukan satu handshake — ia tidak menguji tiap grup ML-KEM terpisah, paparan TLS 1.2, SSH, atau kripto di dalam aplikasi; itu wilayah inventaris/CBOM.</small></p></div>
+</section>
+
+<section>
+<h2>Kenapa mulai sekarang?</h2>
+<p class="sub">Ancaman <i>harvest now, decrypt later</i> berarti data terenkripsi hari ini bisa disimpan dan dibuka nanti saat komputer kuantum kriptografis tersedia. Inventarisasi dan migrasi bertahap ke standar NIST — ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) — jauh lebih murah daripada migrasi panik di menit terakhir.</p>
+</section>
+</main>
+<footer>
+<b>PQCku.id</b> — dibuat oleh Dea Saka Kurnia Putra.<br>
+Tools edukasi &amp; penilaian awal; bukan pengganti audit keamanan profesional. Pindai hanya domain yang kamu kelola/berizin.<br>
+<small>© 2026 PQCku.id</small>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function scan(domain,el,mode){
+  el.innerHTML='Memindai <b>'+esc(domain)+'</b>… handshake TLS berjalan.';
+  try{
+    const r=await fetch('/api/scan?domain='+encodeURIComponent(domain));
+    const d=await r.json();
+    if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));
+    const c=d.certificate||{};
+    const label=d.score>=75?'<span class="ok">Risiko rendah</span>':d.score>=55?'<span class="warn">Risiko menengah</span>':d.score>=35?'<span class="warn">Risiko tinggi</span>':'<span class="bad">Kritis</span>';
+    el.innerHTML=(mode==='full'?'<div class="score">'+d.score+'<small>/100</small></div><p>'+label+' — skor kesiapan PQC untuk <b>'+esc(d.domain)+'</b></p>':'<p><b>'+esc(d.domain)+'</b> — '+label+' (skor '+d.score+'/100)</p>')
+    +'<p>Protokol: <b>'+esc(d.protocol||'-')+'</b> · Cipher: <b>'+esc(d.cipher||'-')+'</b></p>'
+    +'<p>Sertifikat: subjek <b>'+esc(c.subject||'-')+'</b>, penerbit <b>'+esc(c.issuer||'-')+'</b><br>Kunci publik: <b>'+esc(c.publicKeyAlgorithm||'-')+'</b> · Tanda tangan: <b>'+esc(c.signatureAlgorithm||'-')+'</b><br>Berlaku: '+esc(c.validFrom||'-')+' s.d. '+esc(c.validTo||'-')+' ('+esc(c.daysLeft??'-')+' hari lagi)</p>'
+    +'<ul>'+(d.findings||[]).map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'
+    +'<p><small>Dipindai '+esc(d.scannedAt||'')+'. Hasil handshake satu titik; konfigurasi bisa berbeda per endpoint/CDN.</small></p>';
+  }catch(e){el.innerHTML='<span class="bad">Gagal memindai:</span> '+esc(e.message)+'<br><small>Pastikan domain publik, port 443 terbuka, dan formatnya tanpa https://</small>';}
+}
+$('scanBtn').onclick=()=>scan($('scanDomain').value.trim(),$('scanResult'),'full');
+$('certBtn').onclick=()=>scan($('certDomain').value.trim(),$('certResult'),'cert');
+
+const JWT_RISK={RS256:['bad','Rentan kuantum','RSA — faktorisasi dipecahkan Shor. Rencanakan migrasi ke ML-DSA saat ekosistem mendukung.'],RS384:['bad','Rentan kuantum','RSA — sama seperti RS256.'],RS512:['bad','Rentan kuantum','RSA — sama seperti RS256.'],PS256:['bad','Rentan kuantum','RSA-PSS — tetap berbasis RSA.'],ES256:['bad','Rentan kuantum','ECDSA P-256 — log diskret EC dipecahkan Shor. Target ML-DSA.'],ES384:['bad','Rentan kuantum','ECDSA P-384 — rentan Shor.'],ES512:['bad','Rentan kuantum','ECDSA P-521 — rentan Shor.'],EdDSA:['bad','Rentan kuantum','Ed25519/Ed448 klasik — rentan Shor. Target ML-DSA atau hybrid.'],HS256:['warn','Simetris','HMAC — bukan target Shor; risiko utamanya distribusi & kekuatan secret.'],HS384:['warn','Simetris','HMAC — jaga panjang secret.'],HS512:['warn','Simetris','HMAC — jaga panjang secret.'],none:['bad','Kritis','alg=none berarti tanpa tanda tangan. Tolak selalu.']};
+$('jwtSample').onclick=()=>{$('jwtInput').value='eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjb250b2gifQ.signature';};
+$('jwtBtn').onclick=()=>{
+  const t=$('jwtInput').value.trim(),el=$('jwtResult');
+  try{
+    const part=t.split('.')[0];if(!part)throw new Error('format tidak dikenal');
+    const json=JSON.parse(decodeURIComponent(escape(atob(part.replace(/-/g,'+').replace(/_/g,'/')))));
+    const alg=json.alg||'(tidak ada)';
+    const r=JWT_RISK[alg]||['warn','Tidak dikenal','Algoritma tidak ada di referensi kami; verifikasi manual terhadap standar PQC.'];
+    el.innerHTML='<p>Algoritma: <b>'+esc(alg)+'</b> · Tipe: <b>'+esc(json.typ||'-')+'</b>'+(json.kid?' · kid: <code>'+esc(json.kid)+'</code>':'')+'</p><p class="'+r[0]+'"><b>'+esc(r[1])+'</b></p><p>'+esc(r[2])+'</p><p><small>Dianalisis lokal di browser; token tidak dikirim.</small></p>';
+  }catch(e){el.innerHTML='<span class="bad">Header JWT tidak bisa didekode.</span> Pastikan formatnya header.payload.signature.';}
+};
+
+const ALGOS=[
+['RSA','Kunci publik','Rentan kuantum','Faktorisasi — dipecahkan Shor.','ML-KEM (kunci) / ML-DSA (tanda tangan)'],
+['ECDSA','Tanda tangan','Rentan kuantum','Log diskret EC — dipecahkan Shor.','ML-DSA / SLH-DSA'],
+['DH','Pertukaran kunci','Rentan kuantum','Log diskret finite-field.','ML-KEM (hybrid)'],
+['ECDH','Pertukaran kunci','Rentan kuantum','Log diskret EC.','ML-KEM (hybrid)'],
+['X25519','Pertukaran kunci','Rentan kuantum','Kurva modern, tetap klasik.','X25519MLKEM768 (hybrid)'],
+['Ed25519','Tanda tangan','Rentan kuantum','EdDSA modern, tetap klasik.','ML-DSA (atau hybrid)'],
+['RS256','Tanda tangan JWT','Rentan kuantum','JWT berbasis RSA.','ML-DSA bila didukung'],
+['ES256','Tanda tangan JWT','Rentan kuantum','JWT ECDSA P-256.','ML-DSA bila didukung'],
+['HS256','MAC JWT (HMAC)','Simetris','Kategori risiko berbeda dari kunci publik.','Panjang secret memadai; HKDF'],
+['AES-256','Simetris','Risiko lebih rendah','Grover hanya menghalangi kekuatan efektif.','Sudah memadai di 256-bit'],
+['SHA-256','Hash','Risiko lebih rendah','Dampak Grover/collision terkelola.','SHA-384/512 untuk margin'],
+['ML-KEM','Enkapsulasi kunci (FIPS 203)','Target PQC','Standar PQC NIST.','Algoritma target'],
+['ML-DSA','Tanda tangan (FIPS 204)','Target PQC','Standar PQC NIST.','Algoritma target'],
+['SLH-DSA','Tanda tangan hash (FIPS 205)','Target PQC','Standar PQC NIST.','Algoritma target']];
+function renderAlgos(q=''){
+  $('algoBody').innerHTML=ALGOS.filter(a=>a.join(' ').toLowerCase().includes(q.toLowerCase()))
+  .map(a=>'<tr><td><b>'+esc(a[0])+'</b></td><td>'+esc(a[1])+'</td><td>'+esc(a[2])+'</td><td>'+esc(a[3])+'</td><td>'+esc(a[4])+'</td></tr>').join('')||'<tr><td colspan="5">Tidak ditemukan.</td></tr>';
+}
+renderAlgos();$('algoSearch').oninput=e=>renderAlgos(e.target.value);
+
+function scoreCalc(){
+  const t=+$('rTls').value,k=+$('rKey').value,s=+$('rSig').value,x=+$('rKex').value;
+  $('vTls').textContent=t;$('vKey').textContent=k;$('vSig').textContent=s;$('vKex').textContent=x;
+  const total=Math.round(t*.2+k*.3+s*.2+x*.3);
+  const label=total>=90?'Sangat siap':total>=75?'Risiko rendah':total>=55?'Risiko menengah':total>=35?'Risiko tinggi':'Kritis';
+  $('scoreResult').innerHTML='<div class="score">'+total+'<small>/100</small></div><p><b>'+label+'</b> — simulasi perencanaan, bukan hasil pindai.</p>';
+}
+['rTls','rKey','rSig','rKex'].forEach(id=>$(id).oninput=scoreCalc);scoreCalc();
+
+const HEADER='asset_id,asset_type,environment,owner_team,cloud_provider,domain_or_resource,algorithm,algorithm_category,key_size_or_curve,usage,quantum_posture,expiry_date,criticality,migrate_to,notes';
+const SAMPLE=[HEADER,
+'asset-001,TLS certificate,production,platform,,api.contoh.id,RSA-2048,public-key,2048,TLS server auth,quantum-vulnerable,2027-02-14,high,ML-DSA,API eksternal',
+'asset-002,Key exchange,production,platform,,api.contoh.id,X25519,key-exchange,256,TLS session keys,quantum-vulnerable,,high,X25519MLKEM768,Paparan HNDL',
+'asset-003,JWT signing,production,identity,,auth-service,RS256,signature,2048,access tokens,quantum-vulnerable,,medium,ML-DSA,Verifikasi ekosistem'].join('\n');
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$('csvBtn').onclick=()=>download('pqcku-template-inventaris-kriptografi.csv',SAMPLE);
+const inv=[];
+function renderInv(){$('invResult').innerHTML=inv.length?'<ul>'+inv.map((r,i)=>'<li><b>'+esc(r.asset)+'</b> — '+esc(r.algo)+' · kritikalitas '+esc(r.crit)+'</li>').join('')+'</ul>':'Belum ada aset ditambahkan.';}
+renderInv();
+$('invAdd').onclick=()=>{const a=$('invAsset').value.trim();if(!a)return;inv.push({asset:a,algo:$('invAlgo').value,crit:$('invCrit').value});$('invAsset').value='';renderInv();};
+$('invExport').onclick=()=>{
+  const rows=inv.map((r,i)=>['asset-'+String(i+1).padStart(3,'0'),'','','','',r.asset,r.algo,'','','',/ML-|SLH/.test(r.algo)?'pqc-target':'quantum-vulnerable','',r.crit,/ML-KEM/.test(r.algo)?'':/X25519/.test(r.algo)?'X25519MLKEM768':'ML-DSA',''].join(','));
+  download('pqcku-inventaris-saya.csv',[HEADER,...rows].join('\n'));
+};
+
+let lastPlan=null;
+$('aBtn').onclick=()=>{
+  const shelf=+$('aShelf').value,inv=+$('aInv').value,ag=+$('aAgile').value,ven=+$('aVendor').value,own=+$('aOwner').value;
+  const readiness=Math.round(inv*.3+ag*.25+ven*.2+own*.25);
+  const hndl=Math.round((100-shelf)*.6+(100-inv)*.2+(100-ag)*.2);
+  const level=readiness>=75?'Siap migrasi':readiness>=55?'Terencana':readiness>=35?'Berkembang':'Tahap awal';
+  const gaps=[['Inventaris kriptografi',inv],['Crypto-agility',ag],['Kesiapan vendor',ven],['Kepemilikan & roadmap',own]].sort((a,b)=>a[1]-b[1]);
+  lastPlan={readiness,hndl,level,gaps};
+  $('aResult').innerHTML='<div class="score">'+readiness+'<small>/100</small></div><p>Kesiapan: <b>'+level+'</b> · Paparan HNDL: <b>'+hndl+'/100</b></p>'
+  +'<p>Celah prioritas: '+gaps.slice(0,2).map(g=>'<b>'+esc(g[0])+'</b> ('+g[1]+')').join(' · ')+'</p>'
+  +'<p><b>30 hari:</b> tunjuk pemilik, mulai inventaris sertifikat &amp; endpoint TLS.<br><b>60 hari:</b> minta roadmap PQC tertulis dari vendor kunci, petakan data berumur panjang.<br><b>90 hari:</b> uji hybrid X25519MLKEM768 di staging, susun roadmap + anggaran migrasi.</p>';
+};
+$('aCsv').onclick=()=>{
+  if(!lastPlan)$('aBtn').onclick();
+  const rows=[['metrik','nilai'],['skor_kesiapan',lastPlan.readiness],['paparan_hndl',lastPlan.hndl],['level',lastPlan.level],
+  ...lastPlan.gaps.map(g=>['celah_'+g[0],g[1]]),
+  ['rencana_30_hari','Pemilik + inventaris sertifikat/endpoint'],['rencana_60_hari','Roadmap vendor + peta data berumur panjang'],['rencana_90_hari','Uji hybrid ML-KEM staging + roadmap migrasi']];
+  download('pqcku-asesmen-kesiapan.csv',rows.map(r=>r.join(',')).join('\n'));
+};
+function mosca(){
+  const x=+$('mX').value,y=+$('mY').value,z=+$('mZ').value;
+  $('vX').textContent=x+' thn';$('vY').textContent=y+' thn';$('vZ').textContent=z+' thn';
+  const slack=z-(x+y);
+  $('mResult').innerHTML=slack<0
+   ?'<p class="bad"><b>Urgensi tinggi.</b> X+Y = '+(x+y)+' tahun melampaui Z = '+z+' tahun (selisih '+slack+' tahun). Data yang dipanen hari ini bisa terbuka '+Math.abs(slack)+' tahun sebelum masa rahasianya habis — mulai migrasi sekarang, prioritaskan data berumur terpanjang.</p>'
+   :'<p class="ok"><b>Masih ada ruang '+slack+' tahun</b> pada skenario ini (X+Y='+(x+y)+' vs Z='+z+'). Tetap inventarisasi sekarang; Z adalah skenario, bukan ramalan.</p>';
+}
+['mX','mY','mZ'].forEach(id=>$(id).oninput=mosca);mosca();
+$('bBtn').onclick=()=>{
+  const score=Math.round(+$('bChain').value*.2+$('bNet').value*.15+$('bData').value*.2+$('bHndl').value*.15+$('bMig').value*.2+$('bKey').value*.1);
+  const label=score>=70?'Paparan tinggi':score>=45?'Paparan menengah':'Paparan lebih rendah';
+  $('bResult').innerHTML='<div class="score">'+score+'<small>/100</small></div><p><b>'+label+'</b> — skor paparan, bukan vonis keamanan. Langkah berikutnya: inventaris skema tanda tangan &amp; kunci, uji hybrid/PQC di testnet, rencanakan koordinasi upgrade peserta.</p>';
+};
+</script>
+</body>
+</html>

@@ -75,3 +75,8 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 
 ## Organisasi cbomkit (30 Des 2026)
 Repo populer: cbomkit (Java, toolset CBOM), sonar-cryptography (plugin SonarQube), cbomkit-theia (Go, container/direktori), cbomkit-action (GitHub Action). → Peta ekosistem ditambahkan ke seksi CBOM PQCku.id.
+
+## topics/cbom-tool + awesome-cbom (30 Des 2026)
+- 12 repo topik cbom-tool: cbomkit family, sbomify trust center, SK3W3R Rust scanner PKIX, inventaris Windows/IIS PowerShell, discovery wire-level MLKEM768+CBOM/PDF, GitHub Actions CBOM+SARIF, readiness evidence-based, verifikasi negosiasi PQC.
+- awesome-cbom: kurasi standar (CycloneDX ECMA-424, OWASP guide, FIPS, IR8547), discovery, migrasi, crypto-agility, regulasi, riset, platform komersial, komunitas.
+- → Seksi Direktori ekosistem CBOM & PQC di PQCku.id.

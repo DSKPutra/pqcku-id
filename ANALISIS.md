@@ -72,3 +72,6 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 ## hybrid-kem-combiner (30 Des 2026)
 - quantakrypto/hybrid-kem-combiner (Apache/MIT, Rust+TS): UniversalCombiner NIST SP 800-227/CFRG draft-irtf-cfrg-hybrid-kems, KDF(ss,ct,ek,label), combiner naif KDF(K1,K2) tak mempertahankan IND-CCA, suite MLKEM768-P256/X25519(X-Wing)/MLKEM1024-P384 ber-test-vector CFRG vs MLKEM1024-X25519 proyek sendiri tanpa vektor eksternal, C2PRI/CG framework SHAKE256+SHA3-256, zeroization.
 - → Seksi panduan hybrid KEM combiner di PQCku.id.
+
+## Organisasi cbomkit (30 Des 2026)
+Repo populer: cbomkit (Java, toolset CBOM), sonar-cryptography (plugin SonarQube), cbomkit-theia (Go, container/direktori), cbomkit-action (GitHub Action). → Peta ekosistem ditambahkan ke seksi CBOM PQCku.id.

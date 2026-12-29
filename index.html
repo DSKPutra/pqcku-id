@@ -47,7 +47,7 @@ small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
 <body>
 <header><div class="nav">
 <a class="logo" href="#"><span class="mark">Q</span>PQC<b>ku</b>.id</a>
-<nav><a href="#scanner">Scanner Domain</a><a href="#sertifikat">Sertifikat</a><a href="#jwt">JWT</a><a href="#referensi">Referensi</a><a href="#skor">Skor Kesiapan</a><a href="#inventaris">Inventaris</a><a href="#asesmen">Asesmen</a><a href="#mosca">Kalkulator HNDL</a><a href="#blockchain">Blockchain</a><a href="#checklist">Checklist NIST</a><a href="#kode">Pindai Kode</a><a href="#multi">Multi-Domain</a><a href="#cbom">CBOM</a></nav>
+<nav><a href="#scanner">Scanner Domain</a><a href="#sertifikat">Sertifikat</a><a href="#jwt">JWT</a><a href="#referensi">Referensi</a><a href="#skor">Skor Kesiapan</a><a href="#inventaris">Inventaris</a><a href="#asesmen">Asesmen</a><a href="#mosca">Kalkulator HNDL</a><a href="#blockchain">Blockchain</a><a href="#checklist">Checklist NIST</a><a href="#kode">Pindai Kode</a><a href="#multi">Multi-Domain</a><a href="#cbom">CBOM</a><a href="#cars">CARS</a></nav>
 </div></header>
 <main>
 <div class="hero">
@@ -55,7 +55,7 @@ small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
 <h1>Seberapa siap sistemmu menghadapi <span>era kuantum?</span></h1>
 <p class="lead">PQCku.id membantu memeriksa risiko kriptografi post-quantum pada domain, sertifikat TLS, dan token JWT — lalu memberi langkah migrasi yang masuk akal. Gratis, tanpa akun, berbahasa Indonesia.</p>
 <div class="stats">
-<div class="stat"><b>14</b><span>tools gratis</span></div>
+<div class="stat"><b>15</b><span>tools gratis</span></div>
 <div class="stat"><b>FIPS 203–205</b><span>ML-KEM · ML-DSA · SLH-DSA</span></div>
 <div class="stat"><b>0 akun</b><span>langsung pakai</span></div>
 <div class="stat"><b>Lokal</b><span>JWT tidak meninggalkan browser</span></div>
@@ -77,6 +77,7 @@ small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
 <article class="card"><div class="tag">Tool 12</div><h3>Validator Manifest Crypto-Agility</h3><p>Periksa kelengkapan manifest JSON crypto-agility: algoritma, pemilik, tenggat, rencana hybrid, dan bukti uji.</p><a class="btn ghost" href="#manifest">Validasi manifest</a></article>
 <article class="card"><div class="tag">Tool 13</div><h3>Scanner Multi-Domain</h3><p>Pindai hingga 12 domain publik sekaligus dan lihat persentase permukaan yang lebih siap PQC.</p><a class="btn ghost" href="#multi">Pindai banyak domain</a></article>
 <article class="card"><div class="tag">Tool 14</div><h3>CBOM Viewer &amp; Policy Checker</h3><p>Tempel CBOM CycloneDX JSON: statistik aset kripto, level keamanan kuantum NIST, dan pelanggaran kebijakan (MD5/SHA-1/RSA/ECDSA).</p><a class="btn ghost" href="#cbom">Periksa CBOM</a></article>
+<article class="card"><div class="tag">Tool 15</div><h3>Skor CARS &amp; CI Gate</h3><p>Cryptographic Agility Readiness Scoring 5 dimensi dari CBOM, tier kesiapan, ambang gate CI, dan firewall regresi diff.</p><a class="btn ghost" href="#cars">Hitung CARS</a></article>
 </div>
 
 <section id="scanner">
@@ -264,6 +265,25 @@ HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
 <button class="ghost" id="cbomCsvBtn">Ekspor ringkasan (CSV)</button>
 <div class="result" id="cbomResult"></div>
 <p><small>Untuk memindai codebase/container secara penuh, ekosistem open-source CBOMkit (scan code/dir/image, evaluasi policy CEL di CI) dan skema IBM-Labs/CBOM yang di-upstream ke CycloneDX 1.6 adalah rujukan standarnya. PQCku.id tidak menjalankan installer mereka; tool ini viewer/policy checker ringan di browser.</small></p>
+</div>
+</section>
+
+<section id="cars">
+<h2>Skor CARS &amp; CI Gate</h2>
+<p class="sub">CARS (<i>Cryptographic Agility Readiness Scoring</i>) menilai seberapa mudah codebase berpindah dari kripto klasik usang ke standar PQC, dihitung dari inventaris CBOM CycloneDX 1.6. Model 5 dimensi berbobot: kelengkapan inventaris 20% · kepatuhan algoritma 25% · decoupling arsitektur 25% · kesiapan toolchain 15% · tata kelola 15%. Tier: ≤30 kritis · ≤55 berisiko · ≤75 transisi · ≤90 lanjut · &gt;90 siap.</p>
+<div class="card">
+<label>d1 Kelengkapan inventaris <span id="vD1"></span></label><input type="range" id="cD1" min="0" max="100" value="50">
+<label>d2 Kepatuhan algoritma (rata-rata grade A=1,0 B=0,85 C=0,60 D=0,30 E/F=0) <span id="vD2"></span></label><input type="range" id="cD2" min="0" max="100" value="60">
+<label>d3 Decoupling arsitektur (abstraksi vs hard-coded) <span id="vD3"></span></label><input type="range" id="cD3" min="0" max="100" value="50">
+<label>d4 Kesiapan toolchain CI/CD <span id="vD4"></span></label><input type="range" id="cD4" min="0" max="100" value="50">
+<label>d5 Tata kelola &amp; rencana sunset <span id="vD5"></span></label><input type="range" id="cD5" min="0" max="100" value="50">
+<label for="cMin">Ambang gate CI (min-CARS)</label><input id="cMin" type="number" min="0" max="100" value="56">
+<div class="result" id="carsResult"></div>
+<label for="diffInput">Firewall regresi: tempel diff PR untuk cek primitif usang baru</label>
+<textarea id="diffInput" placeholder="+ const h = createHash('md5')"></textarea>
+<button id="diffBtn">Cek regresi diff</button>
+<div class="result" id="diffResult"></div>
+<p><small>Di CI sungguhan, pola ini menjadi gate: PR gagal bila skor di bawah ambang, ada komponen grade-F, atau diff memperkenalkan primitif terlarang (MD5, SHA-1, RSA 1024-bit), dengan laporan SARIF 2.1.0 ke code scanning. Rujukan model: PQBlocks/crypto-agility (Apache-2.0); implementasi halaman ini orisinal.</small></p>
 </div>
 </section>
 
@@ -459,6 +479,26 @@ $('cbomCheckBtn').onclick=()=>{
 $('cbomCsvBtn').onclick=()=>{
   if(!lastCbomRows.length)$('cbomCheckBtn').onclick();
   download('pqcku-ringkasan-cbom.csv',['name,asset_type,nist_quantum_security_level',...lastCbomRows.map(r=>[r.name,r.assetType,r.quantumLevel].join(','))].join('\n'));
+};
+
+function cars(){
+  const d=[+$('cD1').value,+$('cD2').value,+$('cD3').value,+$('cD4').value,+$('cD5').value];
+  d.forEach((v,i)=>$('vD'+(i+1)).textContent=v);
+  const w=[.20,.25,.25,.15,.15];
+  const score=Math.round(d.reduce((a,v,i)=>a+v*w[i],0)*10)/10;
+  const tier=score<=30?'Kritis':score<=55?'Berisiko':score<=75?'Transisi':score<=90?'Lanjut':'Siap';
+  const min=+$('cMin').value||56;
+  $('carsResult').innerHTML='<div class="score">'+score+'<small>/100</small></div><p>Tier <b>'+tier+'</b> · Gate CI (min '+min+'): '+(score>=min?'<span class="ok"><b>LULUS</b></span>':'<span class="bad"><b>GAGAL</b></span> — exit code 1 di CI')+'</p>';
+}
+['cD1','cD2','cD3','cD4','cD5','cMin'].forEach(id=>$(id).oninput=cars);cars();
+$('diffBtn').onclick=()=>{
+  const added=$('diffInput').value.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).join('\n');
+  const hits=[];
+  if(/\bmd5\b/i.test(added))hits.push('MD5');
+  if(/sha-?1\b/i.test(added))hits.push('SHA-1');
+  if(/rsa[^0-9]{0,20}1024|1024[^0-9]{0,20}rsa/i.test(added))hits.push('RSA 1024-bit');
+  if(/BEGIN (RSA |EC )?PRIVATE KEY/.test(added))hits.push('material private key');
+  $('diffResult').innerHTML=hits.length?'<span class="bad"><b>Regresi terdeteksi:</b> '+hits.map(esc).join(', ')+' pada baris tambahan. Gate CI akan menggagalkan PR ini.</span>':'<span class="ok">Tidak ada primitif usang baru pada baris tambahan diff.</span>';
 };
 </script>
 </body>

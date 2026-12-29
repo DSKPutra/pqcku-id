@@ -19,6 +19,8 @@ Tools gratis berbahasa Indonesia untuk memeriksa kesiapan **post-quantum cryptog
 
 14. **CBOM Viewer & Policy Checker** — statistik aset CycloneDX CBOM, level kuantum NIST, pelanggaran kebijakan, ekspor CSV
 
+15. **Skor CARS & CI Gate** — 5 dimensi crypto-agility, tier, ambang gate, firewall regresi diff
+
 Plus panduan cepat mengaktifkan hybrid `X25519MLKEM768` (nginx/Apache/HAProxy).
 
 Terinspirasi fungsi dari kategori tools PQC publik; kode, teks, dan desain orisinal PQCku.id (emerald/gold).

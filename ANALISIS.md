@@ -47,3 +47,7 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 - IBM-Labs/CBOM (Apache-2.0): model objek aset kripto ekstensi CycloneDX, di-upstream ke CycloneDX 1.6 (2024). cryptoProperties assetTypes: algorithm/certificate/relatedCryptoMaterial/protocol; classicalSecurityLevel, nistQuantumSecurityLevel 0-6, OID, confidenceLevels, dependencyType uses/implements.
 - cbomkit/cbomkit (Apache-2.0, CLI 3.x beta): scan code (Java/Python/C#, custom Go/C/C++ via Sonar Cryptography), dir, container image; sertifikat/kunci/OpenSSL settings; kredensial tanpa nilai; relasi aset; eval policy CEL di CI, exit code 3 bila pelanggaran. Installer TIDAK dijalankan.
 - → Tool 14 CBOM Viewer & Policy Checker di browser + ekspor ringkasan CSV; ekspor CBOM dari Pindai Kode ditingkatkan ke cryptoProperties + nistQuantumSecurityLevel.
+
+## CARS (30 Des 2026)
+- PQBlocks/crypto-agility (Apache-2.0, Python): CARS 5 dimensi w=[0.20,0.25,0.25,0.15,0.15] (inventaris, kepatuhan algoritma grade A-F, decoupling AST, toolchain, governance), tier Critical<=30/At-Risk<=55/Transitional<=75/Advanced<=90/Ready>90, CI gate min-cars default 56, grade-F fail, regression firewall diff (MD5/SHA-1/RSA-1024), SARIF 2.1.0, profil cloud-enterprise/embedded-iot, d1 scenario/empirical, check-staged private key. Model dirujuk Costa IACR ePrint 2026/1467.
+- → Tool 15 Skor CARS & CI Gate: kalkulator 5 dimensi + tier + ambang gate + firewall regresi diff di browser. Implementasi orisinal, bukan port kode mereka.

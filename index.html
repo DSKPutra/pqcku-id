@@ -359,6 +359,11 @@ HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
 </section>
 
 <section>
+<h2>CBOM runtime-reachable &amp; skenario kompromi</h2>
+<p class="sub">Terpasang, ter-build, dan terpakai adalah tiga fakta berbeda. Image bisa memuat beberapa OpenSSL sekaligus; library yang terkirim tapi tidak pernah dimuat bukan paparan runtime, dan kripto statis butuh bukti binary/runtime. CBOM yang berguna membedakan node <b>reachable / conditional / unreachable</b> beserta bukti file, baris, atau tangkapan runtime-nya — lalu meng-overlay skenario kompromi: serangan kuantum, patahan matematis, CVE, atau tenggat kebijakan seperti CNSA 2.0. Jalur terdampak yang masih punya <i>fallback</i> cukup direkonfigurasi; yang <i>no alternative</i> wajib di-update. Ketidakpastian node dan limitasi scan harus eksplisit — model/agent yang lebih lemah terbukti bisa melewatkan detail penting, jadi beri konteks selengkap mungkin dan verifikasi terhadap ground truth.</p>
+</section>
+
+<section>
 <h2>Kenapa mulai sekarang?</h2>
 <p class="sub">Ancaman <i>harvest now, decrypt later</i> berarti data terenkripsi hari ini bisa disimpan dan dibuka nanti saat komputer kuantum kriptografis tersedia. Inventarisasi dan migrasi bertahap ke standar NIST — ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) — jauh lebih murah daripada migrasi panik di menit terakhir.</p>
 </section>

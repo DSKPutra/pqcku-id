@@ -80,3 +80,7 @@ Repo populer: cbomkit (Java, toolset CBOM), sonar-cryptography (plugin SonarQube
 - 12 repo topik cbom-tool: cbomkit family, sbomify trust center, SK3W3R Rust scanner PKIX, inventaris Windows/IIS PowerShell, discovery wire-level MLKEM768+CBOM/PDF, GitHub Actions CBOM+SARIF, readiness evidence-based, verifikasi negosiasi PQC.
 - awesome-cbom: kurasi standar (CycloneDX ECMA-424, OWASP guide, FIPS, IR8547), discovery, migrasi, crypto-agility, regulasi, riset, platform komersial, komunitas.
 - → Seksi Direktori ekosistem CBOM & PQC di PQCku.id.
+
+## snyk/agentic-cbom-toolkit (30 Des 2026)
+- Skills/tools coding agent: CBOM runtime-reachable dari container image, trace call site, probe runtime terisolasi, supply chain penuh (deps, TLS lib embedded, toolchain, static crypto), viewer skenario kompromi (kuantum/CVE/CNSA 2.0, fallback vs no alternative), bukti per node reachable/conditional/unreachable, eval ground-truth menunjukkan model lemah melewatkan detail.
+- → Seksi CBOM runtime-reachable & skenario kompromi di PQCku.id.

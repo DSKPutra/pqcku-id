@@ -68,3 +68,7 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 - MxSGameJPS/cryptobridge (Apache-2.0, Research Preview): discovery JS/TS/Node, Guardian policy berversi exit 1 blokir/2 inconclusive/3 error, CBOM CycloneDX 1.6 JSON/XML, runtime native signature/KEM, migration worklist tanpa otoritas eksekusi, MCP lokal read-only workspace grants, batasan bukti eksplisit.
 - quantakrypto/pqc-observatory (Apache-2.0): pengukuran harian panel host (termasuk 200+ portal pemerintah), hybrid dipilih dalam negosiasi normal, probing restrained 2-3 handshake sekuensial opt-out, null semantics, rollup counts+denominators, signed observation ML-DSA-65 JWS.
 - → Tiga seksi panduan di PQCku.id: MCP aman, policy guardian & bukti, observatorium jujur.
+
+## hybrid-kem-combiner (30 Des 2026)
+- quantakrypto/hybrid-kem-combiner (Apache/MIT, Rust+TS): UniversalCombiner NIST SP 800-227/CFRG draft-irtf-cfrg-hybrid-kems, KDF(ss,ct,ek,label), combiner naif KDF(K1,K2) tak mempertahankan IND-CCA, suite MLKEM768-P256/X25519(X-Wing)/MLKEM1024-P384 ber-test-vector CFRG vs MLKEM1024-X25519 proyek sendiri tanpa vektor eksternal, C2PRI/CG framework SHAKE256+SHA3-256, zeroization.
+- → Seksi panduan hybrid KEM combiner di PQCku.id.

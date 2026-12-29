@@ -332,6 +332,20 @@ HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
 </section>
 
 <section>
+<h2>Hybrid KEM combiner: tempat jaminan hybrid hidup atau mati</h2>
+<p class="sub">Hybrid KEM menjalankan dua KEM independen — post-quantum dan tradisional — lalu menurunkan satu shared secret. Fungsi <b>combiner</b>-lah yang menentukan apakah sifat “salah satu aman saja cukup” benar-benar tercapai. Combiner naif <code>KDF(K1, K2)</code> atas dua secret saja <b>tidak</b> mempertahankan keamanan IND-CCA (NIST SP 800-227 §4.6.3), sebagus apa pun KDF-nya.</p>
+<div class="card">
+<p><code>UniversalCombiner = KDF(ss_PQ ‖ ss_T ‖ ct_PQ ‖ ct_T ‖ ek_PQ ‖ ek_T ‖ label)</code></p>
+<ul>
+<li>Bind <b>shared secret + ciphertext + encapsulation key</b> kedua komponen plus label/domain separator — bukan secret saja.</li>
+<li>Suite konkret CFRG: MLKEM768-P256, MLKEM768-X25519 (= X-Wing), MLKEM1024-P384 — ketiganya punya test vector eksternal dari draft-nya. Suite di luar spesifikasi publik tidak bisa diklaim conformant; bedakan provenance-nya.</li>
+<li>Level harus sepadan: ML-KEM-1024 (kategori 5) dipasangkan P-384 dalam draft karena garis migrasi CNSA 2.0, bukan karena X25519 kurang aman secara klasik.</li>
+<li>Zeroization secret perantara dan conformance vector bersama antar-implementasi adalah bagian dari jaminan, bukan hiasan.</li>
+</ul>
+</div>
+</section>
+
+<section>
 <h2>Kenapa mulai sekarang?</h2>
 <p class="sub">Ancaman <i>harvest now, decrypt later</i> berarti data terenkripsi hari ini bisa disimpan dan dibuka nanti saat komputer kuantum kriptografis tersedia. Inventarisasi dan migrasi bertahap ke standar NIST — ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) — jauh lebih murah daripada migrasi panik di menit terakhir.</p>
 </section>

@@ -47,7 +47,7 @@ small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
 <body>
 <header><div class="nav">
 <a class="logo" href="#"><span class="mark">Q</span>PQC<b>ku</b>.id</a>
-<nav><a href="#scanner">Scanner Domain</a><a href="#sertifikat">Sertifikat</a><a href="#jwt">JWT</a><a href="#referensi">Referensi</a><a href="#skor">Skor Kesiapan</a><a href="#inventaris">Inventaris</a><a href="#asesmen">Asesmen</a><a href="#mosca">Kalkulator HNDL</a><a href="#blockchain">Blockchain</a><a href="#checklist">Checklist NIST</a><a href="#kode">Pindai Kode</a><a href="#multi">Multi-Domain</a></nav>
+<nav><a href="#scanner">Scanner Domain</a><a href="#sertifikat">Sertifikat</a><a href="#jwt">JWT</a><a href="#referensi">Referensi</a><a href="#skor">Skor Kesiapan</a><a href="#inventaris">Inventaris</a><a href="#asesmen">Asesmen</a><a href="#mosca">Kalkulator HNDL</a><a href="#blockchain">Blockchain</a><a href="#checklist">Checklist NIST</a><a href="#kode">Pindai Kode</a><a href="#multi">Multi-Domain</a><a href="#cbom">CBOM</a></nav>
 </div></header>
 <main>
 <div class="hero">
@@ -55,7 +55,7 @@ small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
 <h1>Seberapa siap sistemmu menghadapi <span>era kuantum?</span></h1>
 <p class="lead">PQCku.id membantu memeriksa risiko kriptografi post-quantum pada domain, sertifikat TLS, dan token JWT — lalu memberi langkah migrasi yang masuk akal. Gratis, tanpa akun, berbahasa Indonesia.</p>
 <div class="stats">
-<div class="stat"><b>13</b><span>tools gratis</span></div>
+<div class="stat"><b>14</b><span>tools gratis</span></div>
 <div class="stat"><b>FIPS 203–205</b><span>ML-KEM · ML-DSA · SLH-DSA</span></div>
 <div class="stat"><b>0 akun</b><span>langsung pakai</span></div>
 <div class="stat"><b>Lokal</b><span>JWT tidak meninggalkan browser</span></div>
@@ -76,6 +76,7 @@ small{color:var(--mut)}code{background:#0006;padding:2px 6px;border-radius:6px}
 <article class="card"><div class="tag">Tool 11</div><h3>Pindai Kode &amp; Konfigurasi</h3><p>Tempel potongan kode/config, deteksi pola RSA/ECDSA/EdDSA/DH/MD5/SHA-1 di browser, ekspor CBOM JSON.</p><a class="btn ghost" href="#kode">Pindai kode</a></article>
 <article class="card"><div class="tag">Tool 12</div><h3>Validator Manifest Crypto-Agility</h3><p>Periksa kelengkapan manifest JSON crypto-agility: algoritma, pemilik, tenggat, rencana hybrid, dan bukti uji.</p><a class="btn ghost" href="#manifest">Validasi manifest</a></article>
 <article class="card"><div class="tag">Tool 13</div><h3>Scanner Multi-Domain</h3><p>Pindai hingga 12 domain publik sekaligus dan lihat persentase permukaan yang lebih siap PQC.</p><a class="btn ghost" href="#multi">Pindai banyak domain</a></article>
+<article class="card"><div class="tag">Tool 14</div><h3>CBOM Viewer &amp; Policy Checker</h3><p>Tempel CBOM CycloneDX JSON: statistik aset kripto, level keamanan kuantum NIST, dan pelanggaran kebijakan (MD5/SHA-1/RSA/ECDSA).</p><a class="btn ghost" href="#cbom">Periksa CBOM</a></article>
 </div>
 
 <section id="scanner">
@@ -253,6 +254,19 @@ HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
 </div>
 </section>
 
+<section id="cbom">
+<h2>CBOM Viewer &amp; Policy Checker</h2>
+<p class="sub">CBOM (<i>Cryptography Bill of Materials</i>) adalah inventaris aset kriptografi terstruktur berbasis CycloneDX — kini bagian dari CycloneDX 1.6. Asetnya empat jenis: <b>algorithm</b>, <b>certificate</b>, <b>relatedCryptoMaterial</b> (kunci/token), dan <b>protocol</b>, lengkap dengan <code>nistQuantumSecurityLevel</code> 0–6 dan relasi <i>uses/implements</i>. Tempel CBOM JSON-mu; analisis berjalan di browser.</p>
+<div class="card">
+<label for="cbomInput">CBOM CycloneDX JSON</label>
+<textarea id="cbomInput">{"bomFormat":"CycloneDX","specVersion":"1.6","components":[{"type":"cryptographic-asset","name":"RSA-2048","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"pke"},"nistQuantumSecurityLevel":0}},{"type":"cryptographic-asset","name":"ML-KEM-768","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"kem"},"nistQuantumSecurityLevel":3}},{"type":"cryptographic-asset","name":"MD5","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"hash"},"nistQuantumSecurityLevel":0}}]}</textarea>
+<button id="cbomCheckBtn">Analisis CBOM</button>
+<button class="ghost" id="cbomCsvBtn">Ekspor ringkasan (CSV)</button>
+<div class="result" id="cbomResult"></div>
+<p><small>Untuk memindai codebase/container secara penuh, ekosistem open-source CBOMkit (scan code/dir/image, evaluasi policy CEL di CI) dan skema IBM-Labs/CBOM yang di-upstream ke CycloneDX 1.6 adalah rujukan standarnya. PQCku.id tidak menjalankan installer mereka; tool ini viewer/policy checker ringan di browser.</small></p>
+</div>
+</section>
+
 <section>
 <h2>Kenapa mulai sekarang?</h2>
 <p class="sub">Ancaman <i>harvest now, decrypt later</i> berarti data terenkripsi hari ini bisa disimpan dan dibuka nanti saat komputer kuantum kriptografis tersedia. Inventarisasi dan migrasi bertahap ke standar NIST — ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) — jauh lebih murah daripada migrasi panik di menit terakhir.</p>
@@ -395,7 +409,7 @@ $('codeBtn').onclick=()=>{
 };
 $('cbomBtn').onclick=()=>{
   if(!lastFindings.length)$('codeBtn').onclick();
-  const cbom={bomFormat:'CycloneDX',specVersion:'1.6',metadata:{tools:[{vendor:'PQCku.id',name:'Pindai Kode',version:'1.0'}]},components:lastFindings.map(f=>({type:'cryptographic-asset',name:f.algorithm,properties:[{name:'pqcku:risk',value:f.risk},{name:'pqcku:occurrences',value:String(f.count)}]}))};
+  const cbom={bomFormat:'CycloneDX',specVersion:'1.6',metadata:{tools:[{vendor:'PQCku.id',name:'Pindai Kode',version:'1.0'}]},components:lastFindings.map(f=>({type:'cryptographic-asset',name:f.algorithm,cryptoProperties:{assetType:'algorithm',nistQuantumSecurityLevel:/Target PQC/.test(f.risk)?3:0},properties:[{name:'pqcku:risk',value:f.risk},{name:'pqcku:occurrences',value:String(f.count)}]}))};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cbom,null,2)],{type:'application/json'}));a.download='pqcku-cbom.json';a.click();URL.revokeObjectURL(a.href);
 };
 $('manBtn').onclick=()=>{
@@ -420,6 +434,31 @@ $('multiBtn').onclick=async()=>{
   const ready=ok.filter(r=>r.score>=55).length;
   el.innerHTML='<p><b>'+(ok.length?Math.round(ready/ok.length*100):0)+'%</b> permukaan terindikasi lebih siap (skor ≥55) dari '+ok.length+' domain terpindai.</p><ul>'
    +rows.map(r=>'<li><b>'+esc(r.d)+'</b> — '+(r.error?'<span class="bad">'+esc(r.error)+'</span>':r.score+'/100 · '+esc(r.protocol||''))+'</li>').join('')+'</ul>';
+};
+
+let lastCbomRows=[];
+$('cbomCheckBtn').onclick=()=>{
+  let bom;try{bom=JSON.parse($('cbomInput').value);}catch(e){$('cbomResult').innerHTML='<span class="bad">JSON tidak valid.</span>';return;}
+  const comps=(bom.components||[]).filter(c=>c.type==='cryptographic-asset'||c.cryptoProperties);
+  if(!comps.length){$('cbomResult').innerHTML='<span class="warn">Tidak ada komponen cryptographic-asset ditemukan.</span> Pastikan format CycloneDX dengan cryptoProperties.';lastCbomRows=[];return;}
+  const byType={};const violations=[];let q0=0;
+  lastCbomRows=comps.map(c=>{
+    const cp=c.cryptoProperties||{};const at=cp.assetType||'tidak diketahui';
+    byType[at]=(byType[at]||0)+1;
+    const lvl=cp.nistQuantumSecurityLevel;
+    if(lvl===0)q0++;
+    const name=c.name||'(tanpa nama)';
+    if(/\bMD5\b/i.test(name))violations.push(name+': hash lemah klasik — dilarang kebijakan');
+    else if(/SHA-?1\b/i.test(name))violations.push(name+': hash lemah klasik');
+    else if(/\bRSA\b|ECDSA|Ed25519|X25519|ECDH/i.test(name)&&!/MLKEM|ML-KEM/i.test(name))violations.push(name+': rentan kuantum — rencanakan migrasi PQC/hybrid');
+    return{name,assetType:at,quantumLevel:lvl??''};
+  });
+  $('cbomResult').innerHTML='<p><b>'+comps.length+' aset kripto</b> · '+Object.entries(byType).map(([k,v])=>esc(k)+': '+v).join(' · ')+'<br>Aset level kuantum NIST 0: <b>'+q0+'</b> dari '+comps.length+'</p>'
+  +(violations.length?'<p class="warn"><b>'+violations.length+' temuan kebijakan:</b></p><ul>'+violations.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'<p class="ok">Tidak ada pelanggaran kebijakan dasar terdeteksi.</p>');
+};
+$('cbomCsvBtn').onclick=()=>{
+  if(!lastCbomRows.length)$('cbomCheckBtn').onclick();
+  download('pqcku-ringkasan-cbom.csv',['name,asset_type,nist_quantum_security_level',...lastCbomRows.map(r=>[r.name,r.assetType,r.quantumLevel].join(','))].join('\n'));
 };
 </script>
 </body>

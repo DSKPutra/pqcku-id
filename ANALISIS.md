@@ -42,3 +42,8 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 - quantakrypto tools + repo pqc-tools (Apache-2.0, zero-dep): qScan 14 bahasa, qProbe TLS/SSH ownership-gated, Sieve conformance, GitHub Action CI gate, MCP agent, browser tools (BTC address, crypto-agility.json validator, keygen, encrypt/sign). → Tool 12 Validator Manifest; CI gate/MCP/conformance/BTC = fase 2 (tidak menyalin kode Apache mereka; implementasi orisinal).
 - SOCRadar checker: discovery web/mail/VPN/SSH dari DNS/CT, handshake hybrid, skor risiko 5 dimensi berbobot (HNDL 40%), rencana 30/90/365, PDF via email domain, CDN edge dipisah dari origin, daftar tak-terverifikasi. → dimensi & kejujuran batasan diadopsi ke asesmen; discovery multi-layanan fase 2.
 - Black Kite checker: discovery s.d. 100 subdomain paralel, 8 grup ML-KEM TLS1.3, % permukaan quantum-safe, referensi keluarga/standar/grup. → Tool 13 Scanner Multi-Domain (maks 12, % siap); 8 grup & 100 subdomain fase 2.
+
+## CBOM (30 Des 2026)
+- IBM-Labs/CBOM (Apache-2.0): model objek aset kripto ekstensi CycloneDX, di-upstream ke CycloneDX 1.6 (2024). cryptoProperties assetTypes: algorithm/certificate/relatedCryptoMaterial/protocol; classicalSecurityLevel, nistQuantumSecurityLevel 0-6, OID, confidenceLevels, dependencyType uses/implements.
+- cbomkit/cbomkit (Apache-2.0, CLI 3.x beta): scan code (Java/Python/C#, custom Go/C/C++ via Sonar Cryptography), dir, container image; sertifikat/kunci/OpenSSL settings; kredensial tanpa nilai; relasi aset; eval policy CEL di CI, exit code 3 bila pelanggaran. Installer TIDAK dijalankan.
+- → Tool 14 CBOM Viewer & Policy Checker di browser + ekspor ringkasan CSV; ekspor CBOM dari Pindai Kode ditingkatkan ke cryptoProperties + nistQuantumSecurityLevel.

@@ -17,6 +17,8 @@ Tools gratis berbahasa Indonesia untuk memeriksa kesiapan **post-quantum cryptog
 12. **Validator Manifest Crypto-Agility**
 13. **Scanner Multi-Domain** — s.d. 12 domain, % permukaan lebih siap
 
+14. **CBOM Viewer & Policy Checker** — statistik aset CycloneDX CBOM, level kuantum NIST, pelanggaran kebijakan, ekspor CSV
+
 Plus panduan cepat mengaktifkan hybrid `X25519MLKEM768` (nginx/Apache/HAProxy).
 
 Terinspirasi fungsi dari kategori tools PQC publik; kode, teks, dan desain orisinal PQCku.id (emerald/gold).

@@ -56,3 +56,9 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 - Manifest well-known /.well-known/crypto-agility.json v3 (proposal, draft individu IETF -03 29 Des 2026, tanpa endorsement): lacak key exchange/authentication/signatures terpisah, endpoint+target+evidence per perubahan, verifier offline blocked/needs-review/invalid/no-findings, assurance unverified.
 - qScan adapter: scan repo v1 -> manifest v3 offline, purpose:source, temuan RSA inferred, hybrid declared (null=unknown), SHA-256 binding berkas asli, expiry UTC, skor/tanggal policy lama tetap di sumber; scan repo tak membuktikan negosiasi live/klien terdeploy.
 - → Tool 12 ditingkatkan: validator + generator crypto-agility.json (posture 3 jalur, expiry, assurance unverified) + panduan impor scan.
+
+## kpqc-cryptocraft + Ecosteer CRAG (30 Des 2026)
+- kpqc TLS Quantum Vulnerability Analyzer (C, Windows Npcap/Linux libpcap): packet inspection live/PCAP, SNI filter, hybrid PQC detection, kelas H/M/L, sertifikat T (renew <=90 hari)/F, laporan CSV, tabel codepoint grup/tanda tangan/cipher suite. Binary/installer TIDAK dijalankan.
+- Ecosteer CRAG (MIT, C): runtime loading/coexistence/replacement/rotation provider via vtable ABI berversi, kelas provider simetris/AEAD/asimetris/KEM ML-KEM, state shareable/private/ciphertext/shared-secret terpisah, rotate/serialize/compare/reset/destroy. Framework bukan implementasi algoritma, tanpa jaminan keamanan provider.
+- quantakrypto/crypto-agility: sudah dianalisis & dimasukkan batch sebelumnya (manifest well-known v3 + qScan adapter).
+- → Tool 16 Referensi Grup TLS & Cipher Suite (codepoint, kelas H/M/L) + panduan crypto-agility runtime.

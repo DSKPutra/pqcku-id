@@ -12,6 +12,11 @@ Tools gratis berbahasa Indonesia untuk memeriksa kesiapan **post-quantum cryptog
 8. **Kalkulator HNDL (Mosca)** — urgensi dari umur data + waktu migrasi vs horizon kuantum
 9. **Paparan Kuantum Blockchain** — skor 6 dimensi berbobot
 
+10. **Checklist Kesiapan NIST** — 8 kategori interaktif
+11. **Pindai Kode & Konfigurasi** — deteksi pola di browser + ekspor CBOM JSON
+12. **Validator Manifest Crypto-Agility**
+13. **Scanner Multi-Domain** — s.d. 12 domain, % permukaan lebih siap
+
 Plus panduan cepat mengaktifkan hybrid `X25519MLKEM768` (nginx/Apache/HAProxy).
 
 Terinspirasi fungsi dari kategori tools PQC publik; kode, teks, dan desain orisinal PQCku.id (emerald/gold).

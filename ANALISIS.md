@@ -35,3 +35,10 @@ UX postq terkonfirmasi visual: grid 3x2 kartu gelap di latar terang, judul kartu
 - btq readiness scanner: HTTPS 443 + SSH 22, s.d. 12 nama publik, pasif, hasil tidak disimpan, grade, key exchange 60/100 poin, mandate map deadline 2026-2035, planner Mosca 2 soal (umur rahasia vs waktu upgrade, acuan NIST IR 8547). → Tool 08 Kalkulator HNDL/Mosca; SSH/multi-domain/mandate map = fase 2.
 - digicert pqc-checker: scan domain dukungan ML-KEM key exchange, edukasi HNDL, funnel ke produk sertifikat. → pembeda PQCku.id: skor transparan + asesmen + inventaris, bukan funnel CA.
 Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada data sensitif disubmit.
+
+## Perkaya rea batch 2 (30 Des 2026)
+- Palo Alto NIST checklist (gated download/sales): 8 kategori self-assessment. → Tool 10 Checklist Kesiapan NIST interaktif tanpa gate.
+- QRAMM open-source: CryptoScan (kode/config/deps, SARIF, CBOM), TLS Analyzer (CNSA 2.0, bulk, HTML report), CryptoDeps (Go/npm/Python/Maven), PQC-Bench rekomendasi, QBOM. → Tool 11 Pindai Kode di browser + ekspor CBOM; scanner codebase/CI penuh fase 2.
+- quantakrypto tools + repo pqc-tools (Apache-2.0, zero-dep): qScan 14 bahasa, qProbe TLS/SSH ownership-gated, Sieve conformance, GitHub Action CI gate, MCP agent, browser tools (BTC address, crypto-agility.json validator, keygen, encrypt/sign). → Tool 12 Validator Manifest; CI gate/MCP/conformance/BTC = fase 2 (tidak menyalin kode Apache mereka; implementasi orisinal).
+- SOCRadar checker: discovery web/mail/VPN/SSH dari DNS/CT, handshake hybrid, skor risiko 5 dimensi berbobot (HNDL 40%), rencana 30/90/365, PDF via email domain, CDN edge dipisah dari origin, daftar tak-terverifikasi. → dimensi & kejujuran batasan diadopsi ke asesmen; discovery multi-layanan fase 2.
+- Black Kite checker: discovery s.d. 100 subdomain paralel, 8 grup ML-KEM TLS1.3, % permukaan quantum-safe, referensi keluarga/standar/grup. → Tool 13 Scanner Multi-Domain (maks 12, % siap); 8 grup & 100 subdomain fase 2.

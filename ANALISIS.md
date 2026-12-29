@@ -62,3 +62,9 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 - Ecosteer CRAG (MIT, C): runtime loading/coexistence/replacement/rotation provider via vtable ABI berversi, kelas provider simetris/AEAD/asimetris/KEM ML-KEM, state shareable/private/ciphertext/shared-secret terpisah, rotate/serialize/compare/reset/destroy. Framework bukan implementasi algoritma, tanpa jaminan keamanan provider.
 - quantakrypto/crypto-agility: sudah dianalisis & dimasukkan batch sebelumnya (manifest well-known v3 + qScan adapter).
 - → Tool 16 Referensi Grup TLS & Cipher Suite (codepoint, kelas H/M/L) + panduan crypto-agility runtime.
+
+## mcp-gateway + CryptoBridge + pqc-observatory (30 Des 2026)
+- quantakrypto/mcp-gateway (Apache-2.0): gateway MCP hosted OAuth 2.1/PKCE, token 30 hari, discovery RFC8414/9728, allowlist HTTP-safe (advisory+content analysis), withheld filesystem/probe tools untuk lokal, HTTPS wajib, token hash.
+- MxSGameJPS/cryptobridge (Apache-2.0, Research Preview): discovery JS/TS/Node, Guardian policy berversi exit 1 blokir/2 inconclusive/3 error, CBOM CycloneDX 1.6 JSON/XML, runtime native signature/KEM, migration worklist tanpa otoritas eksekusi, MCP lokal read-only workspace grants, batasan bukti eksplisit.
+- quantakrypto/pqc-observatory (Apache-2.0): pengukuran harian panel host (termasuk 200+ portal pemerintah), hybrid dipilih dalam negosiasi normal, probing restrained 2-3 handshake sekuensial opt-out, null semantics, rollup counts+denominators, signed observation ML-DSA-65 JWS.
+- → Tiga seksi panduan di PQCku.id: MCP aman, policy guardian & bukti, observatorium jujur.

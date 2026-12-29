@@ -317,6 +317,21 @@ HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
 </section>
 
 <section>
+<h2>PQC untuk AI agent (MCP) — aman secara desain</h2>
+<p class="sub">AI coding agent bisa memakai tools PQC lewat Model Context Protocol. Prinsip gateway yang sehat: endpoint HTTP publik hanya mengekspos tools <b>advisory dan analisis konten</b> (verify fix, cek dependensi, triase, remediasi); tools yang membaca filesystem repo atau mem-probe host arbitrer (<i>scan path, inventory, generate CBOM, plan migration, probe endpoint</i>) ditahan untuk MCP lokal. Autentikasi OAuth 2.1 + PKCE, discovery metadata standar, token berumur terbatas, HTTPS wajib.</p>
+</section>
+
+<section>
+<h2>Policy guardian &amp; bukti migrasi</h2>
+<p class="sub">Discovery saja tidak cukup: kebijakan berversi harus dievaluasi konservatif — <b>exit 1</b> blokir pasti, <b>2</b> tidak konklusif, <b>3</b> error; mode investigatif boleh lolos dengan bukti belum tuntas, dan exit 0 bukan bukti keamanan. CBOM nol komponen bisa tetap menyimpan operasi tak terpecahkan; analisis statis bisa melewatkan operasi; migrasi adalah worklist berbasis bukti, bukan otoritas eksekusi penggantian. Pisahkan analisis statis dari eksekusi kripto yang mengandalkan provider native tepercaya.</p>
+</section>
+
+<section>
+<h2>Observatorium PQC: mengukur adopsi dengan jujur</h2>
+<p class="sub">Pengukuran harian panel host publik: apakah server <b>memilih</b> hybrid X25519MLKEM768 dalam negosiasi normal (bukan sekadar mendukung bila ditanya sendirian), postur sertifikat, resumption tiket sesi, dan reachability. Etika probing: 2–3 handshake read-only per host, sekuensial dengan jeda, timeout keras tanpa retry agresif, opt-out dihormati, alamat privat ditolak. Semantik data yang jujur: <code>null</code> berarti pertanyaan tidak diajukan — celah cakupan tidak boleh terbaca sebagai penolakan atau penurunan adopsi; hitungan dilaporkan bersama denominatornya masing-masing.</p>
+</section>
+
+<section>
 <h2>Kenapa mulai sekarang?</h2>
 <p class="sub">Ancaman <i>harvest now, decrypt later</i> berarti data terenkripsi hari ini bisa disimpan dan dibuka nanti saat komputer kuantum kriptografis tersedia. Inventarisasi dan migrasi bertahap ke standar NIST — ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) — jauh lebih murah daripada migrasi panik di menit terakhir.</p>
 </section>

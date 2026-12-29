@@ -51,3 +51,8 @@ Semua analisis dari halaman publik; tidak ada kode/aset/teks disalin, tidak ada 
 ## CARS (30 Des 2026)
 - PQBlocks/crypto-agility (Apache-2.0, Python): CARS 5 dimensi w=[0.20,0.25,0.25,0.15,0.15] (inventaris, kepatuhan algoritma grade A-F, decoupling AST, toolchain, governance), tier Critical<=30/At-Risk<=55/Transitional<=75/Advanced<=90/Ready>90, CI gate min-cars default 56, grade-F fail, regression firewall diff (MD5/SHA-1/RSA-1024), SARIF 2.1.0, profil cloud-enterprise/embedded-iot, d1 scenario/empirical, check-staged private key. Model dirujuk Costa IACR ePrint 2026/1467.
 - → Tool 15 Skor CARS & CI Gate: kalkulator 5 dimensi + tier + ambang gate + firewall regresi diff di browser. Implementasi orisinal, bukan port kode mereka.
+
+## quantakrypto/crypto-agility + qscan-integration (30 Des 2026)
+- Manifest well-known /.well-known/crypto-agility.json v3 (proposal, draft individu IETF -03 29 Des 2026, tanpa endorsement): lacak key exchange/authentication/signatures terpisah, endpoint+target+evidence per perubahan, verifier offline blocked/needs-review/invalid/no-findings, assurance unverified.
+- qScan adapter: scan repo v1 -> manifest v3 offline, purpose:source, temuan RSA inferred, hybrid declared (null=unknown), SHA-256 binding berkas asli, expiry UTC, skor/tanggal policy lama tetap di sumber; scan repo tak membuktikan negosiasi live/klien terdeploy.
+- → Tool 12 ditingkatkan: validator + generator crypto-agility.json (posture 3 jalur, expiry, assurance unverified) + panduan impor scan.

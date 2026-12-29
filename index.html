@@ -234,13 +234,20 @@ HAProxy: <code>curves X25519MLKEM768:X25519:P-256</code></p>
 </section>
 
 <section id="manifest">
-<h2>Validator Manifest Crypto-Agility</h2>
-<p class="sub">Manifest yang baik menyebut algoritma saat ini, target PQC, pemilik, tenggat, strategi hybrid, dan bukti pengujian — supaya migrasi tidak bergantung pada ingatan satu orang.</p>
+<h2>Validator &amp; Generator Manifest Crypto-Agility</h2>
+<p class="sub">Konvensi yang diusulkan: publikasikan satu JSON di <code>/.well-known/crypto-agility.json</code> yang melacak <b>pertukaran kunci, autentikasi, dan tanda tangan secara terpisah</b> — hybrid TLS saja tidak menjawab apakah sertifikat pengganti diterima firmware. Tiap perubahan terencana menyebut endpoint terdampak, target, dan buktinya. Ini proposal (draft individu, belum standar IETF), jadi perlakukan sebagai deklarasi, bukan sertifikasi.</p>
 <div class="card">
 <label for="manInput">Manifest JSON</label>
 <textarea id="manInput">{"system":"api.contoh.id","current":["RSA-2048","X25519"],"target":["ML-KEM","ML-DSA"],"owner":"tim-platform","deadline":"2027-12-31","hybrid":true,"tested":false}</textarea>
 <button id="manBtn">Validasi</button>
 <div class="result" id="manResult"></div>
+<label for="genSubject">Generator: subjek (origin HTTPS)</label><input id="genSubject" placeholder="https://api.contoh.id">
+<label for="genKex">Pertukaran kunci saat ini → target</label><input id="genKex" placeholder="X25519 → X25519MLKEM768">
+<label for="genAuth">Autentikasi saat ini → target</label><input id="genAuth" placeholder="RSA-2048 → ML-DSA">
+<label for="genSig">Tanda tangan saat ini → target</label><input id="genSig" placeholder="ECDSA P-256 → ML-DSA">
+<label for="genExpiry">Berlaku sampai (tanggal)</label><input id="genExpiry" type="date">
+<button id="genBtn">Unduh crypto-agility.json</button>
+<p><small>Impor scan repositori (mis. qScan) ke manifest: tandai temuan sebagai <i>inferred</i>, deklarasi hybrid sebagai <i>declared</i>, ikat berkas sumber dengan SHA-256, dan beri masa berlaku — digest saja tidak mengautentikasi scanner, dan scan repo tidak membuktikan negosiasi live. Hasil verifikasi offline yang jujur: <b>blocked / needs-review / invalid / no-findings</b>, assurance selalu <i>unverified</i>.</small></p>
 </div>
 </section>
 
@@ -499,6 +506,14 @@ $('diffBtn').onclick=()=>{
   if(/rsa[^0-9]{0,20}1024|1024[^0-9]{0,20}rsa/i.test(added))hits.push('RSA 1024-bit');
   if(/BEGIN (RSA |EC )?PRIVATE KEY/.test(added))hits.push('material private key');
   $('diffResult').innerHTML=hits.length?'<span class="bad"><b>Regresi terdeteksi:</b> '+hits.map(esc).join(', ')+' pada baris tambahan. Gate CI akan menggagalkan PR ini.</span>':'<span class="ok">Tidak ada primitif usang baru pada baris tambahan diff.</span>';
+};
+
+$('genBtn').onclick=()=>{
+  const pair=v=>{const[a,b]=v.split('→').map(x=>(x||'').trim());return{current:a||null,target:b||null,status:'declared'};};
+  const manifest={version:3,subject:$('genSubject').value.trim()||null,generatedAt:new Date().toISOString(),expiresAt:$('genExpiry').value?new Date($('genExpiry').value).toISOString():null,
+    posture:{keyExchange:pair($('genKex').value),authentication:pair($('genAuth').value),signatures:pair($('genSig').value)},
+    evidence:[],assurance:'unverified',note:'Deklarasi crypto-agility PQCku.id; proposal well-known, bukan sertifikasi.'};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}));a.download='crypto-agility.json';a.click();URL.revokeObjectURL(a.href);
 };
 </script>
 </body>
